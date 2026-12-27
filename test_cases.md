@@ -51,3 +51,47 @@
 
 ---
 
+## TC-02: Create booking with `firstname` missing
+
+| Item | Details |
+|---|---|
+| **Endpoint** | `POST /booking` |
+| **Priority** | High |
+| **Precondition** | None |
+| **Headers** | `Content-Type: application/json`, `Accept: application/json` |
+
+**Request body** (the `firstname` field is removed)
+
+```json
+{
+    "lastname": "Sarkar",
+    "totalprice": 5000,
+    "depositpaid": true,
+    "bookingdates": {
+        "checkin": "2026-11-01",
+        "checkout": "2026-11-05"
+    },
+    "additionalneeds": "Breakfast"
+}
+```
+
+**Steps**
+
+1. Open the `POST /booking` request in Postman.
+2. Remove the `firstname` line from the body.
+3. Click Send and note the status code and response body.
+
+**Expected result**
+
+- The booking must **not** be created successfully.
+- Status code: `500 Internal Server Error`. This API does not return a `400` for missing fields; it normally fails with a server error instead.
+- Response body is plain text (`Internal Server Error`), not a JSON booking object, and contains no `bookingid`.
+
+**Note:** The API returns `500` (not `400`) for a missing required field. This was confirmed by running the request.
+
+**Actual result:** Status `500 Internal Server Error`. Response body was plain text `Internal Server Error`; no `bookingid` and no booking was created.
+
+**Status:** Pass
+
+---
+
