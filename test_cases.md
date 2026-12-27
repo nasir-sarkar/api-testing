@@ -95,3 +95,40 @@
 
 ---
 
+## TC-03: Get booking using an id that does not exist
+
+| Item | Details |
+|---|---|
+| **Endpoint** | `GET /booking/{id}` |
+| **Priority** | High |
+| **Precondition** | The chosen id must not exist. |
+| **Headers** | `Accept: application/json` |
+
+**Test data:** `id = 99999999` (a very large number that is unlikely to exist)
+
+**Request:** `GET https://restful-booker.herokuapp.com/booking/99999999`
+
+**Steps**
+
+1. Open the `GET /booking/{id}` request in Postman.
+2. Replace the id in the URL with `99999999`.
+3. Click Send.
+
+**Expected result**
+
+- Status code: `404 Not Found`
+- Response body is plain text (`Not Found`), not a JSON booking object.
+
+**Actual result:** Status `404 Not Found`. Response body was plain text `Not Found`.
+
+**Status:** Pass
+
+---
+
+## Summary
+
+| ID | Scenario | Endpoint | Expected Status | Actual Status | Pass / Fail |
+|---|---|---|---|---|---|
+| TC-01 | All fields correct | `POST /booking` | 200 | 200 | Pass |
+| TC-02 | `firstname` missing | `POST /booking` | 500 | 500 | Pass |
+| TC-03 | Non-existent id | `GET /booking/{id}` | 404 | 404 | Pass |
